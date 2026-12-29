@@ -62,3 +62,5 @@ section {margin:32px 0;scroll-margin-top:20px}
 #report form {max-width:none;padding:clamp(18px,4vw,36px)}
 #copy {background:white;color:#165846;border-color:#165846}
 [role=status] {white-space:pre-wrap}
+#retry,#launch {margin:0 8px 10px 0;padding:12px 18px;border-radius:12px}
+#launch {background:white}

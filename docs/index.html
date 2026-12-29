@@ -6,6 +6,7 @@
   <title>CleanCampus | SRKR Engineering College</title>
   <link rel="icon" href="srkr-emblem.png">
   <link rel="stylesheet" href="style.css">
+  <script defer src="availability.js"></script>
   <script defer src="report.js"></script>
 </head>
 <body>
@@ -13,8 +14,12 @@
 <main id="dashboard">
   <aside>
     <small>SRKR ENGINEERING COLLEGE</small>
-    <h1>A cleaner campus starts here.</h1>
-    <p>Spot an overflowing bin or litter on campus? Prepare a report to share with staff.</p>
+    <div aria-live="polite">
+      <h1 id="state">Server down</h1>
+      <p id="detail">CleanCampus is unavailable. You can still prepare a report below.</p>
+    </div>
+    <a id="launch" hidden>Open CleanCampus</a>
+    <button id="retry" hidden>Try again</button>
     <a href="#report">Prepare a report</a>
   </aside>
   <section id="report">

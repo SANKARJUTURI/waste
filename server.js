@@ -4,10 +4,12 @@ import { randomBytes, scrypt, timingSafeEqual, createHash } from 'node:crypto'
 import { promisify } from 'node:util'
 import { mkdirSync, readFileSync } from 'node:fs'
 
+const tunnel = process.env.CAMPUS_TUNNEL==='1'
 const directory = process.env.DATA_DIR || 'data'
 mkdirSync(directory, {recursive:true, mode:0o700})
 const db = new DatabaseSync(directory + '/campus.sqlite')
 db.exec(`
+  PRAGMA busy_timeout = 5000;
   PRAGMA foreign_keys = ON;
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY, username TEXT UNIQUE COLLATE NOCASE, salt TEXT, hash TEXT,
@@ -119,7 +121,22 @@ function send(res, body, type='text/html; charset=utf-8') {
   res.end(body)
 }
 async function handle(req,res) {
+  if (tunnel) {
+    check(req.headers['x-forwarded-proto']==='https','Use HTTPS',403)
+    check(req.headers['cf-connecting-ip'],'Tunnel required',403)
+    if (req.method==='POST') {
+      check(req.headers.origin==='https://'+req.headers.host,'Request denied',403)
+      const key = 'post:'+req.headers['cf-connecting-ip']
+      attempts.set(key,(attempts.get(key)||0)+1)
+      check(attempts.get(key)<=40,'Try again in a minute',429)
+    }
+  }
   const path = req.url
+  if (req.method==='GET' && path==='/api/health') {
+    res.setHeader('Access-Control-Allow-Origin','https://sankarjuturi.github.io')
+    sql('SELECT id FROM users LIMIT 1').get()
+    return send(res,JSON.stringify({service:'CleanCampus',online:true}),'application/json')
+  }
   const token = digest(req.headers.cookie?.match(/(?:^|; *)campus=([a-f0-9]{64})/)?.[1] || '')
   const user = sql('SELECT id,username,admin FROM users JOIN sessions ON owner=id WHERE token=? AND expires>?').get(token,Date.now())
   if (req.method === 'GET') {
@@ -167,7 +184,7 @@ async function handle(req,res) {
   const auth = ['/api/signup','/api/login'].includes(path)
   check(user || auth,'Please sign in again',401)
   if (auth) {
-    const ip = req.socket.remoteAddress
+    const ip = tunnel ? req.headers['cf-connecting-ip'] : req.socket.remoteAddress
     attempts.set(ip,(attempts.get(ip)||0)+1)
     check(attempts.get(ip)<=20,'Try again in a minute',429)
   }
@@ -178,7 +195,7 @@ async function handle(req,res) {
     return key==='password' ? value : value.trim()
   }
   const cookie = (value,seconds) => res.setHeader('Set-Cookie',
-    'campus='+value+'; HttpOnly; SameSite=Lax; Path=/; Max-Age='+seconds+(process.env.SECURE_COOKIE==='1'?'; Secure':''))
+    'campus='+value+'; HttpOnly; SameSite=Lax; Path=/; Max-Age='+seconds+(tunnel || process.env.SECURE_COOKIE==='1'?'; Secure':''))
   if (auth) {
     const username = field('username',32)
     const password = field('password',128)
@@ -211,6 +228,10 @@ async function handle(req,res) {
     const png = photo.subarray(0,8).toString('hex')==='89504e470d0a1a0a'
     check(png || photo.subarray(0,3).toString('hex')==='ffd8ff','Choose a JPEG or PNG')
     // Never reuse a number that a stale report form could still reference.
+    if (tunnel) {
+      const {used} = sql('SELECT sum(length(photo)) used FROM reports').get()
+      check(used+photo.length<=1024**3,'Photo storage full. Contact staff.',507)
+    }
     sql(`INSERT INTO reports(id,owner,location,description,mime,photo)
       VALUES(max(coalesce((SELECT max(id) FROM reports),0),
                  coalesce((SELECT max(id) FROM deleted_reports),0))+1,?,?,?,?,?)`)
@@ -271,7 +292,7 @@ const server = createServer((req,res)=>{
     send(res,error.status ? error.message : 'Server error','text/plain')
   })
 })
-const host = process.env.BIND_HOST || '127.0.0.1'
+const host = tunnel ? '127.0.0.1' : process.env.BIND_HOST || '127.0.0.1'
 server.listen(Number(process.env.PORT ?? 3000),host,()=>{
   console.log('http://'+host+':'+server.address().port)
 })

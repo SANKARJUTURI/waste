@@ -30,6 +30,9 @@ test('accounts, private reports, feedback, restart, moderation and logout',async
   }
   const get = (cookie,path='/api/dashboard')=>fetch(url+path,{headers:{cookie}})
   const dashboard = async cookie=>(await get(cookie)).json()
+  const health = await fetch(url+'/api/health')
+  assert.equal(health.headers.get('access-control-allow-origin'),'https://sankarjuturi.github.io')
+  assert.deepEqual(await health.json(),{service:'CleanCampus',online:true})
   const credentials = {username:'alex',password:'test-password'}
   const member = await post('signup',credentials)
   await post('signup',credentials,'',409)
