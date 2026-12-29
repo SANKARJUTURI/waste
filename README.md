@@ -33,3 +33,9 @@ Administrators can search Accounts, choose View activity for one account, or bro
 ## Report lifecycle
 
 Members can delete their own submitted or in-progress reports. Administrators can delete any report, including cleaned reports. Deletion removes the photo and report, retains an activity entry, and retires the report number. Only administrators can mark a report Cleaned. Confirming locks the status permanently. Deleting a cleaned report removes its leaderboard credit. Existing Resolved reports use the same final state and continue to count toward the leaderboard.
+
+## Public deployment
+
+Run the included Dockerfile behind an HTTPS proxy. Mount a writable persistent volume at /data before accepting registrations. Run a single replica with this SQLite database. The service listens on the platform PORT and uses secure session cookies. Local development still listens on loopback by default.
+
+The image excludes local accounts, photos and credentials. For a fresh deployment, register your own account at the public URL and verify it before running the promotion command inside the deployed service. Never grant administrator access based solely on a matching local username.

@@ -6,7 +6,7 @@ import { mkdtempSync,rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 
 test('accounts, private reports, feedback, restart, moderation and logout',async t=>{
-  const env = {...process.env,PORT:'0',DATA_DIR:mkdtempSync(tmpdir()+'/campus-')}
+  const env = {...process.env,BIND_HOST:'127.0.0.1',PORT:'0',DATA_DIR:mkdtempSync(tmpdir()+'/campus-')}
   let server,url
   async function start(){
     server = spawn(process.execPath,['server.js'],{env,stdio:['ignore','pipe','inherit']})

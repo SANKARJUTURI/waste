@@ -271,6 +271,7 @@ const server = createServer((req,res)=>{
     send(res,error.status ? error.message : 'Server error','text/plain')
   })
 })
-server.listen(Number(process.env.PORT ?? 3000),'127.0.0.1',()=>{
-  console.log('http://127.0.0.1:'+server.address().port)
+const host = process.env.BIND_HOST || '127.0.0.1'
+server.listen(Number(process.env.PORT ?? 3000),host,()=>{
+  console.log('http://'+host+':'+server.address().port)
 })
