@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CleanCampus | SRKR Engineering College</title>
+  <link rel="icon" href="srkr-emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="report.js"></script>
+</head>
+<body>
+<header><strong>♻ CleanCampus</strong><a href="#awareness">Awareness</a><a href="#contacts">Contacts</a></header>
+<main id="dashboard">
+  <aside>
+    <small>SRKR ENGINEERING COLLEGE</small>
+    <h1>A cleaner campus starts here.</h1>
+    <p>Spot an overflowing bin or litter on campus? Prepare a report to share with staff.</p>
+    <a href="#report">Prepare a report</a>
+  </aside>
+  <section id="report">
+    <form>
+      <h2>Report waste</h2>
+      <p>This page does not submit reports to a campus database. Use your device’s share menu or copy the text and send it to staff yourself.</p>
+      <label>Location<input id="place" required maxlength="120" placeholder="Library entrance, ground floor"></label>
+      <label>Description<textarea id="issue" required maxlength="1500" rows="3" placeholder="What needs cleaning?"></textarea></label>
+      <label>Photo (optional)<input id="photo" type="file" accept="image/jpeg,image/png"></label>
+      <button id="share" hidden>Share report</button>
+      <button id="copy">Copy report text</button>
+      <p role="status"></p>
+    </form>
+  </section>
+<section id="awareness">
+  <h2>Awareness &amp; tips</h2>
+  <p>Check the labels on campus bins before sorting your waste. Bin colours can vary by location.</p>
+  <div class="tips">
+    <div class="card">
+      <small>At the canteen</small>
+      <h3>Separate food scraps</h3>
+      <p>Remove wrappers and cutlery before putting leftovers in the wet waste bin. Use a compost bin for fruit peels and other scraps listed on its sign.</p>
+    </div>
+    <div class="card">
+      <small>Between classes</small>
+      <h3>Keep recyclables dry</h3>
+      <p>Empty bottles before recycling them. Keep clean paper and cardboard separate from food and liquids.</p>
+    </div>
+    <div class="card">
+      <small>In the classroom</small>
+      <h3>Use less paper</h3>
+      <p>Print on both sides when you need a paper copy. Save single-sided sheets for rough work and calculations.</p>
+    </div>
+    <div class="card">
+      <small>At campus events</small>
+      <h3>Make reuse easy</h3>
+      <p>Bring a refillable bottle and point out water refill stations to visitors. Set up a return point for reusable cups and plates.</p>
+    </div>
+    <div class="card">
+      <small>With classmates</small>
+      <h3>Organise a cleanup</h3>
+      <p>Choose a shared space and agree on a collection point with campus staff. Invite classmates and arrange a pickup before the cleanup begins.</p>
+    </div>
+    <div class="card">
+      <small>Around campus</small>
+      <h3>Spot an overflowing bin?</h3>
+      <p>Take a photo and include the building, floor and nearest landmark so staff can find it. Share the details with campus staff.</p>
+      <a href="#report">Prepare a report</a>
+    </div>
+  </div>
+</section>
+
+  <section id="contacts" class="card">
+    <h2>Campus contacts</h2>
+    <p>SRKR Engineering College · Bhimavaram, Andhra Pradesh</p>
+    <a href="tel:+918816223332">08816-223332</a> · <a href="https://srkrec.edu.in/">College website</a>
+  </section>
+</main>
+</body>
+</html>
