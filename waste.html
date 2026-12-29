@@ -28,7 +28,8 @@
 <nav>
 <button data-tab="home">Reports</button><button data-tab="report">＋ Report waste</button>
 <button data-tab="awareness">Awareness</button><button data-tab="leaderboard">Leaderboard</button>
-<button data-tab="feedback">Feedback</button><button hidden data-tab="inbox">Inbox</button>
+<button data-tab="feedback">Feedback</button><button data-tab="inbox">Inbox</button>
+<button hidden data-tab="accounts">Accounts</button>
 </nav>
 <section id="home">
   <button id="refresh">Refresh</button><h2 id="title"></h2>
@@ -55,9 +56,44 @@
     <button>Submit report</button>
   </form>
 </section>
-<section hidden id="awareness"><h2>Awareness &amp; tips</h2>
+<section hidden id="awareness">
+  <h2>Awareness &amp; tips</h2>
+  <p>Check the labels on campus bins before sorting your waste. Bin colours can vary by location.</p>
+  <div class="tips">
+    <div class="card">
+      <small>At the canteen</small>
+      <h3>Separate food scraps</h3>
+      <p>Remove wrappers and cutlery before putting leftovers in the wet waste bin. Use a compost bin for fruit peels and other scraps listed on its sign.</p>
+    </div>
+    <div class="card">
+      <small>Between classes</small>
+      <h3>Keep recyclables dry</h3>
+      <p>Empty bottles before recycling them. Keep clean paper and cardboard separate from food and liquids.</p>
+    </div>
+    <div class="card">
+      <small>In the classroom</small>
+      <h3>Use less paper</h3>
+      <p>Print on both sides when you need a paper copy. Save single-sided sheets for rough work and calculations.</p>
+    </div>
+    <div class="card">
+      <small>At campus events</small>
+      <h3>Make reuse easy</h3>
+      <p>Bring a refillable bottle and point out water refill stations to visitors. Set up a return point for reusable cups and plates.</p>
+    </div>
+    <div class="card">
+      <small>With classmates</small>
+      <h3>Organise a cleanup</h3>
+      <p>Choose a shared space and agree on a collection point with campus staff. Invite classmates and arrange a pickup before the cleanup begins.</p>
+    </div>
+    <div class="card">
+      <small>Around campus</small>
+      <h3>Spot an overflowing bin?</h3>
+      <p>Take a photo and include the building, floor and nearest landmark so staff can find it. Open the Reports tab for updates.</p>
+      <button type="button" id="reportFromTips">Report waste</button>
+    </div>
+  </div>
 </section>
-<section hidden id="leaderboard"><h2>Green Champions</h2><p>Top 10 contributors by resolved reports</p><ol></ol></section>
+<section hidden id="leaderboard"><h2>Green Champions</h2><p>Top 10 contributors by reports marked cleaned</p><ol></ol></section>
 <section hidden id="feedback">
   <form method="post" data-api="feedback">
     <h2>Share feedback with staff</h2>
@@ -67,7 +103,16 @@
     <button>Send feedback</button>
   </form>
 </section>
-<section hidden id="inbox"><h2>Feedback inbox</h2><div></div></section>
+<section hidden id="inbox"><button class="reload">Refresh</button><h2>Feedback inbox</h2><div></div></section>
+<section hidden id="accounts"><button class="reload">Refresh</button><h2>Accounts</h2>
+  <input id="search" type="search" placeholder="Search usernames" aria-label="Search usernames">
+  <ul></ul>
+  <div id="timeline">
+    <button id="everyone">All accounts</button>
+    <h3>Recent activity</h3>
+    <div aria-live="polite"></div>
+    <button hidden id="older">Show older activity</button>
+  </div></section>
 </div>
 </main>
 </body>

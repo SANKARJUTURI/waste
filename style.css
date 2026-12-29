@@ -38,3 +38,45 @@ li {margin:12px}
   button {font-size:14px;padding:9px}
   article {padding:16px}
 }
+#accounts ul {padding:12px 24px;background:white;border-radius:16px;list-style:none}
+.reload {float:right}
+#inbox b {display:inline-block;margin:0 10px 8px 0}
+#inbox p {white-space:pre-wrap}
+blockquote {margin:16px 0;padding:12px 16px;background:#f2f6f2;border-left:4px solid #14674d}
+blockquote p {margin:4px 0}
+form[data-api^="delete-"] {margin-top:12px}
+form[data-api^="delete-"] button {background:white;border-color:#dcaaa6;color:#982022}
+#accounts ul {max-height:360px;overflow:auto}
+#accounts li,#timeline div div {display:grid;align-items:center;gap:6px 16px;padding:14px 0;margin:0;border-bottom:1px solid #dde6df}
+#accounts li {grid-template-columns:1fr auto}
+#accounts li button {grid-column:2;grid-row:1/4}
+#accounts strong {font-size:16px}
+#timeline {background:white;border-radius:16px;padding:20px;scroll-margin-top:12px}
+#timeline div div {grid-template-columns:1fr 1fr 2fr}
+#everyone {float:right}
+#older {margin-top:16px}
+@media(max-width:620px){
+  #timeline div div,#accounts li {display:flex;flex-direction:column;align-items:start}
+  #everyone {float:none;margin-bottom:12px}
+}
+.tips {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.tips .card {margin:0;border-top:4px solid #46996e}
+.tips small {color:#14674d;font-weight:600}
+.tips h3 {margin-top:6px}
+.tips p {margin:0}
+#reportFromTips {margin-top:16px;background:#14674d;color:white}
+
+#reports b {display:inline-block}
+
+/* SRKR emblem from https://srkrec.edu.in/assets/images/logo/srkr-emblem.png */
+#dashboard::after, #credentials::before {
+  content:"";
+  position:fixed;
+  inset:74px 0 0;
+  background:url("/srkr-emblem.png") center / min(76vw,55vh,446px) auto no-repeat;
+  pointer-events:none;
+  mix-blend-mode:multiply;
+  opacity:.075;
+}
+#credentials {position:relative}
+#credentials::before {position:absolute;inset:0;background-size:76% auto;opacity:.06}
