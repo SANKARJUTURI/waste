@@ -39,3 +39,9 @@ Members can delete their own submitted or in-progress reports. Administrators ca
 Run the included Dockerfile behind an HTTPS proxy. Mount a writable persistent volume at /data before accepting registrations. Run a single replica with this SQLite database. The service listens on the platform PORT and uses secure session cookies. Local development still listens on loopback by default.
 
 The image excludes local accounts, photos and credentials. For a fresh deployment, register your own account at the public URL and verify it before running the promotion command inside the deployed service. Never grant administrator access based solely on a matching local username.
+
+## GitHub Pages and availability
+
+The [public site](https://sankarjuturi.github.io/waste/) is served from `docs/` on main. Its report builder shares or copies text locally. The full app handles accounts and submissions separately.
+
+The page reads `docs/backend.json` every 30 seconds. With `{"origin":null}`, it displays **Server down**. For an authorized deployment, use the trusted HTTPS origin without a path or trailing slash. The page checks `/api/health` without credentials and shows **Open CleanCampus** on success. Remove the origin before retiring a host. Forks using another Pages domain must update the health endpoint's allowed origin in server.js.

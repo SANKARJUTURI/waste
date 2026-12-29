@@ -1,3 +1,15 @@
+# CleanCampus v1.2.0
+
+- The [public GitHub Pages site](https://sankarjuturi.github.io/waste/) now offers campus tips, contacts and a report builder. Visitors can copy or share a report themselves.
+- The page checks server availability every 30 seconds and offers a manual retry. It shows “Server down” until a configured backend responds.
+- Added a public health endpoint, Docker deployment files and optional HTTPS tunnel support.
+
+## Running the app
+
+Extract the ZIP, run `npm start` with Node.js 24 or newer and open http://127.0.0.1:3000. Back up your data directory before upgrading and keep using the same directory.
+
+The public page ships with no backend connected. It cannot submit reports to staff or provide sign-in on its own. No local database or credentials are included.
+
 # CleanCampus v1.1.0
 
 - Administrators can search accounts and review activity, report counts and feedback totals.
